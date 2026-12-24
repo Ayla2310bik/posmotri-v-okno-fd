@@ -92,6 +92,25 @@ ol {
   gap: 4px;
 }
 
+.content__video-card-title {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  font-size: 30px;
+  white-space: nowrap; /* Запрещаем перенос текста */
+  overflow: hidden; /* Скрываем переполнение */
+  text-overflow: ellipsis; /* Добавляем многоточие при переполнении */
+}
+
+.content__video-card-description {
+  font-family: 'Fira Sans Condensed';
+  font-size: 18px;
+  line-height: 1.2; /* Высота строки */
+  display: -webkit-box; /* Используем flex-контейнер для обрезки текста */
+  -webkit-line-clamp: 2; /* Ограничиваем количество строк до 2 */
+  -webkit-box-orient: vertical; /* Вертикальная ориентация */
+  overflow: hidden; /* Скрываем переполнение */
+}
+
 .content__video-card-thumbnail {
   height: 103px;
   min-width: 194px;
@@ -101,6 +120,37 @@ ol {
 
 .content__video-card-description-container {
   flex-grow: 1; /* Позволяет контейнеру занимать оставшееся пространство */
+  min-width: 0; /* Предотвращаем минимальную ширину, чтобы текст не выходил за пределы контейнера */
+}
+
+.content__card-link {
+  display: block; /* позволяет ей занимать всю доступную ширину */
+  text-decoration: none;
+  color: #fff;
+}
+
+/* Состояние ссылки при наведении */
+.content__card-link:hover {
+  text-decoration: underline;
+}
+
+/* Контур при фокусе на ссылке */
+.content__card-link:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 1px;
+}
+
+/* Состояние текущей ссылки */
+.content__card-link_current {
+  background-color: #545050;
+}
+
+.content__list-item {
+  padding: 3px 0;
+}
+
+.content__accent {
+  color: #545050;
 }
 
 .search-form {
@@ -109,8 +159,70 @@ ol {
   align-items: flex-start;
 }
 
+.search-form__fieldset-title {
+  font-family: 'Fira Sans Condensed';
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1; /* Высота строки */
+}
+
+.search-form__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 5px; /* Расстояние между заголовком и списком чекбоксов */
+  border: none;
+}
+
+.search-form__checkbox-list {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.search-form__label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content; /* Ширина под размер содержимого */
+}
+
+.search-form__textfield {
+  width: 225px;
+  height: 27px;
+  padding: 0;
+  border: none;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+}
+
+.search-form__pseudo-checkbox {
+  width: 19px;
+  height: 19px;
+  border: 1px solid #fff;
+}
+
+.search-form__checkbox:checked + .search-form__pseudo-checkbox {
+  background-color: #fff;
+}
+
+/* Текст подсказки в поле ввода */
+.search-form__textfield::placeholder {
+  font-family: 'Fira Sans Condensed';
+  font-size: 18px;
+  color: #fff;
+  opacity: 0.6;
+}
+
+/* Контур при фокусе на поле ввода */
+.search-form__textfield:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 2px; /* Отступ между полем ввода и контуром */
+}
+
 .result {
-  width: 490px; /* Ширина блока результатов */
+  width: 711px; /* Ширина блока результатов */
   flex-shrink: 0; /* Предотвращаем сжатие блока */
 }
 
@@ -124,4 +236,74 @@ ol {
   width: 100%;
   height: 100%;
   object-fit: cover; /* Сохраняем пропорции видео */
+}
+
+.title {
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 75px;
+  line-height: 0.94;
+  letter-spacing: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.button {
+  height: 34px;
+  width: 194px;
+  border: 1px solid #fff;
+  padding: 6px 10px;
+  color: #fff;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+/* Состояние кнопки при наведении */
+.button:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* Состояние кнопки при нажатии */
+.button:active {
+  background-color: #545050;
+}
+/* Контур при фокусе на кнопке */
+.button:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
+}
+
+.search-form__submit-button {
+  align-self: end; /* Выравнивание кнопки по нижнему краю */
+}
+
+.more-button {
+  width: 100%;
+}
+
+button,
+.search-form__checkbox,
+.content__card-link {
+  cursor: pointer;
+}
+
+.result__video-container {
+  position: relative;
+}
+
+.content__list-container {
+  position: relative;
 }
