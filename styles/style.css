@@ -190,6 +190,10 @@ ol {
   width: fit-content; /* Ширина под размер содержимого */
 }
 
+.search-form__label:hover .search-form__label-text {
+  text-decoration: underline;
+}
+
 .search-form__textfield {
   font-family: 'Fira Sans Condensed', sans-serif;
   font-size: 18px;
@@ -247,13 +251,13 @@ ol {
   width: 100%;
   height: 386px;
   margin-bottom: 16px;
+  position: relative;
 }
 
 .result__video {
   width: 100%; 
   height: 100%; 
   object-fit: cover; /* Сохраняем пропорции видео */ 
-  position: relative;
 }
 
 .title {
